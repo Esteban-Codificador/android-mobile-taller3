@@ -148,9 +148,6 @@ Las evidencias están en la carpeta `docs/`:
 #### Lista de Tareas
 ![Lista de tareas](docs/tasklistfragment.png)
 
-#### Detalle de Tarea
-![Detalle de tarea](docs/taskdetailfragment.png)
-
 #### Edición de Tarea
 ![Edición de tarea](docs/taskdetailfragment_edit.png)
 

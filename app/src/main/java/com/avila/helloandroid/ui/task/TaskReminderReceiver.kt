@@ -34,7 +34,7 @@ class TaskReminderReceiver : BroadcastReceiver() {
 
         val notification = NotificationCompat.Builder(context, channelId)
             .setContentTitle("Recordatorio")
-            .setContentText("Tienes una tarea pendiente 👀")
+            .setContentText("Esta notificación dice que tienes una tarea pendiente")
             .setSmallIcon(R.drawable.ic_launcher_foreground)
             .build()
 
