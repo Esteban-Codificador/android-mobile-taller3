@@ -1,4 +1,4 @@
-package com.ropero.helloandroid.ui.task
+package com.avila.helloandroid.ui.task
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -6,13 +6,13 @@ import android.view.ViewGroup
 import android.widget.*
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
-import com.ropero.helloandroid.R
+import com.avila.helloandroid.R
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
-import com.ropero.helloandroid.data.task.Task
-import com.ropero.helloandroid.data.task.TaskRepository
+import com.avila.helloandroid.data.task.Task
+import com.avila.helloandroid.data.task.TaskRepository
 import android.os.SystemClock
 class TaskDetailFragment : Fragment() {
 

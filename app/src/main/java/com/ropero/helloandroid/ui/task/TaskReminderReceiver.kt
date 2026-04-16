@@ -1,4 +1,4 @@
-package com.ropero.helloandroid.ui.task
+package com.avila.helloandroid.ui.task
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -7,7 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import androidx.core.app.NotificationCompat
-import com.ropero.helloandroid.R
+import com.avila.helloandroid.R
 import android.widget.*
 
 

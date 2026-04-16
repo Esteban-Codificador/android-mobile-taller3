@@ -1,12 +1,12 @@
-package com.ropero.helloandroid.ui
+package com.avila.helloandroid.ui
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.ropero.helloandroid.databinding.ItemUserBinding
-import com.ropero.helloandroid.model.User
+import com.avila.helloandroid.databinding.ItemUserBinding
+import com.avila.helloandroid.model.User
 
 class UserAdapter(
     private val onItemClick: (User) -> Unit

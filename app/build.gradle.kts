@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.ropero.helloandroid"
+    namespace = "com.avila.helloandroid"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.ropero.helloandroid"
+        applicationId = "com.avila.helloandroid"
         minSdk = 24
         targetSdk = 34
         versionCode = 1

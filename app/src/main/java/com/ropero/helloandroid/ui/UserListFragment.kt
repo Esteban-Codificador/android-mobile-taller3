@@ -1,5 +1,5 @@
 
-/*package com.ropero.helloandroid.ui
+/*package com.avila.helloandroid.ui
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -9,8 +9,8 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.ropero.helloandroid.databinding.FragmentUserListBinding
-import com.ropero.helloandroid.viewmodel.UserViewModel
+import com.avila.helloandroid.databinding.FragmentUserListBinding
+import com.avila.helloandroid.viewmodel.UserViewModel
 
 class UserListFragment : Fragment() {
 

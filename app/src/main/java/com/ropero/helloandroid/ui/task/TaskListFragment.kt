@@ -1,4 +1,4 @@
-package com.ropero.helloandroid.ui.task
+package com.avila.helloandroid.ui.task
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -6,10 +6,10 @@ import android.view.ViewGroup
 import android.widget.*
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
-import com.ropero.helloandroid.R
+import com.avila.helloandroid.R
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.ropero.helloandroid.data.task.TaskRepository
+import com.avila.helloandroid.data.task.TaskRepository
 import androidx.recyclerview.widget.ItemTouchHelper
 class TaskListFragment : Fragment() {
 

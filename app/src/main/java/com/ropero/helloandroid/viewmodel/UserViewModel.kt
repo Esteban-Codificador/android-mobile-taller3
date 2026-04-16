@@ -1,10 +1,10 @@
-package com.ropero.helloandroid.viewmodel
+package com.avila.helloandroid.viewmodel
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.ropero.helloandroid.model.User
-import com.ropero.helloandroid.repository.UserRepository
+import com.avila.helloandroid.model.User
+import com.avila.helloandroid.repository.UserRepository
 
 class UserViewModel : ViewModel() {
 

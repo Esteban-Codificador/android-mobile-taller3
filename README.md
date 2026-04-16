@@ -1,19 +1,17 @@
-# Taller 1 & 2 Primer Corte - Desarrollo de Aplicaciones Moviles
+# Taller 1 - Hello Android
 
 ## Información del Estudiante
-- Nombre: Juan Sebastian Ropero Amado
+- Nombre: Esteban Alberto Avila Corredor
 - Grupo: E191
 - Fecha: 05/03/2026
-
-# Taller 1 - Hello Android
 
 ## Respuestas
 
 ### 1. Función del AndroidManifest.xml
-El archivo AndroidManifest.xml es el archivo de configuración central de toda aplicación Android. 
-Le declara al sistema operativo todo lo que necesita saber sobre la app antes de ejecutarla: 
-el nombre del paquete que la identifica de forma única, todas las Activities, Services y Receivers que la componen, 
-los permisos que solicita al usuario (como acceso a cámara o internet), el ícono y tema visual, 
+El archivo AndroidManifest.xml es el archivo de configuración central de toda aplicación Android.
+Le declara al sistema operativo todo lo que necesita saber sobre la app antes de ejecutarla:
+el nombre del paquete que la identifica de forma única, todas las Activities, Services y Receivers que la componen,
+los permisos que solicita al usuario (como acceso a cámara o internet), el ícono y tema visual,
 y cuál Activity es el punto de entrada (LAUNCHER). Sin este archivo, Android no puede instalar ni ejecutar la aplicación.
 
 ### 2. Diferencia entre activity_main.xml y MainActivity.kt
@@ -29,124 +27,123 @@ Pinterest — adoptó Kotlin para reducir los errores de NullPointerException y 
 
 ## Capturas de Pantalla
 
-![Captura del emulador](docs/captura_emulador.jpeg)
+![Captura del emulador](docs/captura_emulador.png)
 
 ---
 
-## Taller 2 - Arquitectura MVVM, Fragments y Navigation Component
-**Fecha:** 17-03-2026
+## Taller 2 - Arquitectura MVVM
 
 ### Respuestas a Preguntas Conceptuales
 
 #### 1. ¿Qué problema resuelve el ViewModel en Android?
-El ViewModel resuelve el problema de la pérdida de datos durante los cambios de configuración, como la rotación de pantalla. En Android, cada vez que se rota el dispositivo, la Activity se destruye y se vuelve a crear, lo que significa que cualquier dato almacenado directamente en ella se pierde. El ViewModel vive fuera del ciclo de vida de la Activity: cuando esta se destruye por rotación, el ViewModel permanece en memoria y los datos siguen disponibles. Además, separa la lógica de negocio de la interfaz de usuario, haciendo el código más organizado, testeable y mantenible.
+El ViewModel resuelve el problema de la pérdida de datos cuando ocurren cambios de configuración, como rotar la pantalla. Sin ViewModel, cada vez que el usuario rota el dispositivo la Activity se destruye y se vuelve a crear desde cero, perdiendo cualquier dato que estuviera en memoria (listas cargadas, formularios a medio llenar, estados de la UI). El ViewModel vive por fuera del ciclo de vida de la Activity, así que mantiene los datos intactos mientras la Activity se reconstruye. Además, al sacar la lógica de negocio de la Activity, el código queda más limpio y organizado: la Activity solo se encarga de mostrar cosas en pantalla, y el ViewModel se encarga de preparar y gestionar los datos.
 
 #### 2. ¿Por qué LiveData es "lifecycle-aware" y qué beneficio trae?
-LiveData es "lifecycle-aware" (consciente del ciclo de vida) porque sabe en qué estado se encuentra la Activity o Fragment que lo observa. Solo envía actualizaciones cuando el observador está en estado activo (STARTED o RESUMED). Esto trae dos beneficios clave: primero, evita crashes por intentar actualizar una UI que ya fue destruida (un error muy común con callbacks normales). Segundo, elimina la necesidad de cancelar manualmente los observers en onStop() o onDestroy(), ya que LiveData lo gestiona automáticamente. El resultado es menos código repetitivo y menos fugas de memoria.
+LiveData es "lifecycle-aware" porque conoce el estado del ciclo de vida del componente que lo está observando (ya sea una Activity o un Fragment). Esto significa que solo envía actualizaciones cuando ese componente está en un estado activo (STARTED o RESUMED), y deja de notificar automáticamente si está en segundo plano o destruido. El beneficio principal es que evita crashes y memory leaks: no hay riesgo de que se intente actualizar una vista que ya no existe en pantalla. También elimina la necesidad de suscribirse y desuscribirse manualmente a los cambios de datos, porque LiveData lo maneja solo. En la práctica, uno simplemente observa el LiveData y la UI se actualiza de forma reactiva cada vez que los datos cambian, sin preocuparse por el ciclo de vida.
 
 #### 3. Explica con tus propias palabras el flujo de datos en MVVM
-El flujo comienza en la View (Fragment): cuando interactuamos con la pantalla, por ejemplo presionando el botón, el Fragment llama a la función del ViewModel. El ViewModel recibe esa solicitud y consulta al Repository para obtener o modificar los datos, sin preocuparse de dónde vienen esos datos (pueden ser una base de datos, una API o una lista local). Una vez que el Repository devuelve la información, el ViewModel actualiza sus objetos LiveData. La View, que estaba observando ese LiveData, recibe la notificación automáticamente y actualiza la interfaz. En ningún momento la View se conecta directamente con el Repository, ni el ViewModel sabe cómo se muestra la información en pantalla. Cada capa tiene una responsabilidad única y clara.
+El flujo de datos en MVVM funciona en una sola dirección y con capas bien separadas. Empieza desde abajo: el Model (en nuestro caso el Repository y la data class User) es el que tiene los datos, ya sea de una lista local, una base de datos o una API. El ViewModel le pide los datos al Repository y los almacena en objetos LiveData. La View (los Fragments) observa esos LiveData y cada vez que el ViewModel actualiza un valor, la UI se redibuja automáticamente con la información nueva. Cuando el usuario interactúa con la pantalla (por ejemplo, toca un botón para agregar un usuario), la View le avisa al ViewModel, el ViewModel le dice al Repository que haga el cambio, y luego el ViewModel actualiza el LiveData, lo que a su vez actualiza la pantalla. La clave es que la View nunca accede directamente al Repository ni al Model; siempre pasa por el ViewModel como intermediario.
 
 #### 4. ¿Qué ventaja tiene usar Fragments vs múltiples Activities?
-Los Fragments permiten reutilizar partes de la interfaz en diferentes contextos sin duplicar código. Una Activity puede contener múltiples Fragments y cambiar entre ellos de forma fluida con transiciones animadas, mientras que cambiar de Activity implica lanzar una nueva pantalla completa, lo cual es más pesado. Además, con el Navigation Component, toda la navegación entre Fragments se define en un único archivo (nav_graph.xml), lo que hace el flujo de la aplicación más fácil de visualizar y mantener. Otra ventaja importante es que los Fragments comparten el mismo ViewModel de la Activity, facilitando el intercambio de datos entre pantallas sin necesidad de Intents ni Bundles complejos.
+Los Fragments son más ligeros y flexibles que las Activities. Una Activity ocupa más recursos del sistema y tiene un ciclo de vida más pesado, mientras que un Fragment vive dentro de una Activity y comparte su contexto. La ventaja principal es que varios Fragments pueden convivir dentro de una sola Activity, lo que permite cambiar de pantalla sin destruir y crear Activities completas, haciendo las transiciones más fluidas y rápidas. Además, con el Navigation Component, manejar la navegación entre Fragments se vuelve declarativo y centralizado en un solo archivo (el nav_graph). Otra ventaja importante es que los Fragments pueden compartir datos fácilmente a través de un ViewModel con scope de Activity usando activityViewModels(), algo que entre Activities separadas requiere mecanismos más complicados como Intents o SharedPreferences.
 
 #### 5. ¿Cómo ayuda el Repository Pattern a la arquitectura?
-El Repository actúa como una capa de abstracción entre el ViewModel y las fuentes de datos reales. Su función principal es ocultar la complejidad del origen de los datos: el ViewModel solo llama métodos como `getAllUsers()` o `addUser()`, sin necesidad de saber si esos datos vienen de una API REST, de una base de datos Room local, de un archivo, o de una lista en memoria. Esto tiene varias ventajas: facilita cambiar la fuente de datos sin modificar el ViewModel ni la View, permite implementar caché de manera transparente, y hace el código mucho más fácil de testear porque se puede reemplazar el Repository por una versión simulada (mock) en las pruebas unitarias.
-
----
+El Repository actúa como una capa de abstracción entre el ViewModel y las fuentes de datos. El ViewModel no sabe ni le importa de dónde vienen los datos: pueden venir de una lista en memoria, de una base de datos Room local o de una API REST remota. El Repository es el que decide de dónde obtenerlos y se encarga de esa lógica. Esto ayuda mucho a la arquitectura porque si mañana necesito cambiar la fuente de datos (por ejemplo, pasar de datos locales a una API real), solo modifico el Repository sin tocar nada del ViewModel ni de la UI. También facilita las pruebas unitarias, porque puedo crear un Repository falso (mock) que devuelva datos de prueba sin necesidad de conectarme a internet o a una base de datos real.
 
 ### Diagrama de Arquitectura
 
-> View → ViewModel (LiveData) → Repository → Fuente de datos → Model
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                         VIEW (Fragments)                        │
-│   UserListFragment  ←observa LiveData←  UserDetailFragment      │
-│         │                                       │               │
-│         └──────────llama funciones──────────────┘               │
-└──────────────────────────┬──────────────────────────────────────┘
-                           │
-                           ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                        VIEWMODEL                                │
-│                      UserViewModel                              │
-│   LiveData<List<User>>   LiveData<User?>   LiveData<Boolean>    │
-│      (users)           (selectedUser)       (isLoading)         │
-└──────────────────────────┬──────────────────────────────────────┘
-                           │
-                           ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                        REPOSITORY                               │
-│                      UserRepository                             │
-│         getAllUsers() / addUser() / deleteUser()                │
-└──────────────────────────┬──────────────────────────────────────┘
-                           │
-                           ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                    FUENTE DE DATOS / MODEL                      │
-│             Lista local mutable (simula BD/API)                 │
-│                      data class User                            │
-│                 (id, name, email, age)                          │
-└─────────────────────────────────────────────────────────────────┘
+![Diagrama MVVM](docs/diagrama_mvvm.svg)
 
-  Navigation Component (nav_graph.xml + Safe Args)
-  ─────────────────────────────────────────────────
-  UserListFragment ──[action_list_to_detail]──► UserDetailFragment
-                          userId: Int (Safe Args)
 ```
-
----
+┌─────────────────────────────────────────────────────┐
+│                      VIEW                           │
+│            (Fragments + Layouts XML)                │
+│                                                     │
+│  UserListFragment          UserDetailFragment       │
+│  - Observa LiveData        - Observa LiveData       │
+│  - Muestra lista           - Muestra detalle        │
+│  - Captura clicks          - Botón volver           │
+└──────────────────────┬──────────────────────────────┘
+                       │ observa ▲        │ eventos de
+                       │ LiveData│        │ usuario ▼
+                       ▼         │        ▼
+┌─────────────────────────────────────────────────────┐
+│                   VIEWMODEL                         │
+│               (UserViewModel)                       │
+│                                                     │
+│  - _users: MutableLiveData<List<User>>              │
+│  - _selectedUser: MutableLiveData<User?>            │
+│  - _isLoading: MutableLiveData<Boolean>             │
+│  - loadUsers(), selectUser(), addUser()             │
+│  - Sobrevive a rotaciones de pantalla               │
+└──────────────────────┬──────────────────────────────┘
+                       │ solicita         │ recibe
+                       │ datos ▼          │ datos ▲
+                       ▼                  │
+┌─────────────────────────────────────────────────────┐
+│                  REPOSITORY                         │
+│              (UserRepository)                       │
+│                                                     │
+│  - getAllUsers(), getUserById()                      │
+│  - addUser(), updateUser(), deleteUser()            │
+│  - Abstrae el origen de los datos                   │
+└──────────────────────┬──────────────────────────────┘
+                       │ accede a ▼
+                       ▼
+┌─────────────────────────────────────────────────────┐
+│                    MODEL                            │
+│              (Data Class User)                      │
+│                                                     │
+│  data class User(                                   │
+│      val id: Int,                                   │
+│      val name: String,                              │
+│      val email: String,                             │
+│      val age: Int                                   │
+│  )                                                  │
+└─────────────────────────────────────────────────────┘
+```
 
 ### Capturas de Pantalla
 
 ![Lista de usuarios](docs/screenshot_list.png)
 ![Detalle de usuario](docs/screenshot_detail.png)
 
----
+"# andorid-mobile"
+
 
 ## Taller 3 - Lista de Tareas con Recordatorios
-**Fecha:** 15-04-2026
+**Fecha:** 16-04-2026
 
 ### Descripción de la Implementación
 
-En este taller se desarrolló una aplicación funcional de gestión de tareas que permite crear, visualizar, editar y eliminar tareas, incorporando además un sistema de recordatorios mediante notificaciones.
+Acá ya se convirtió en una app de tareas funcional. Lo que se hizo:
 
-Se implementó una interfaz basada en Fragments utilizando Navigation Component, donde se cuenta con una pantalla principal para la lista de tareas y una pantalla de detalle para la creación y edición de las mismas.
-
-Para la persistencia de la información se utilizó SharedPreferences en conjunto con Gson, lo que permite almacenar las tareas localmente en formato JSON.
-
-Adicionalmente, se mejoró la experiencia de usuario mediante el uso de RecyclerView con diseño tipo CardView, logrando una interfaz más moderna y organizada.
-
----
-
-### Funcionalidades Implementadas
-
-- Creación de tareas con título y descripción.
-- Edición de tareas existentes.
-- Eliminación de tareas mediante gesto swipe (deslizar).
-- Visualización de tareas en formato de tarjetas (CardView).
-- Navegación entre pantallas usando Navigation Component.
-- Persistencia de datos con SharedPreferences.
-- Programación de recordatorios usando AlarmManager.
-- Recepción de eventos mediante BroadcastReceiver para mostrar notificaciones.
-
----
-
+- **Una sola Activity** que funciona como contenedor.
+- **Dos Fragments principales:**
+  - `TaskListFragment`: muestra la lista de tareas con un botón para agregar nuevas.
+  - `TaskDetailFragment`: sirve para crear o editar una tarea (título, descripción, hora y si quiere recordatorio).
+- **Navegación entre Fragments** para pasar de la lista al detalle y volver.
+- **Persistencia local con SharedPreferences + JSON (Gson):** las tareas no se borran aunque cierres la app.
 ### Sistema de Recordatorios
+- **BroadcastReceiver (`TaskReminderReceiver`)** que dispara el recordatorio usando `AlarmManager`.
 
-Para la implementación de recordatorios se utilizó el componente **AlarmManager**, el cual permite programar la ejecución de una acción en un tiempo determinado.
+**Opción de recordatorio usada:** Notificación local en el estado del dispositivo 
+Cuando se cumple la hora programada, aparece una notificación en la barra de estado del celular.
 
-Cuando el usuario activa la opción de recordatorio al crear o editar una tarea, se programa una alarma que, al cumplirse, ejecuta un BroadcastReceiver encargado de mostrar una notificación en el dispositivo.
 
-El tipo de recordatorio implementado fue:
-
-**Notificación en la barra de estado del dispositivo**
-
-Esto permite alertar al usuario sobre tareas pendientes incluso si la aplicación no se encuentra abierta.
+## Estructura del código
+com.avila.helloandroid
+├── ui.task          → Fragments y Activity de la app de tareas
+└── data.task        → Clase Task y el TaskRepository (persistencia)
 
 ---
 
 ### Capturas de Pantalla
+
+Las evidencias están en la carpeta `docs/`:
+- Lista de tareas funcionando
+- Pantalla de detalle
+- Notificación del recordatorio
 
 #### Lista de Tareas
 ![Lista de tareas](docs/tasklistfragment.png)

@@ -1,5 +1,5 @@
 
-/*package com.ropero.helloandroid.ui
+/*package com.avila.helloandroid.ui
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -8,8 +8,8 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
-import com.ropero.helloandroid.databinding.FragmentUserDetailBinding
-import com.ropero.helloandroid.viewmodel.UserViewModel
+import com.avila.helloandroid.databinding.FragmentUserDetailBinding
+import com.avila.helloandroid.viewmodel.UserViewModel
 import androidx.navigation.fragment.navArgs
 
 class UserDetailFragment : Fragment() {

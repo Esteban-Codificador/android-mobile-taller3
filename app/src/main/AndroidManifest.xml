@@ -14,7 +14,7 @@
         android:label="@string/Mi_primera_App"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.HelloAndroidRoperoJuanSebastian">
+        android:theme="@style/Theme.HelloAndroidavilaEstebanAlberto">
         <activity
             android:name=".MainActivity"
             android:exported="true">

@@ -1,12 +1,12 @@
-package com.ropero.helloandroid.ui.task
+package com.avila.helloandroid.ui.task
 
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import com.ropero.helloandroid.R
-import com.ropero.helloandroid.data.task.Task
+import com.avila.helloandroid.R
+import com.avila.helloandroid.data.task.Task
 
 class TaskAdapter(
     private val tasks: List<Task>,

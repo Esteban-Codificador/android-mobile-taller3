@@ -1,9 +1,9 @@
-package com.ropero.helloandroid
+package com.avila.helloandroid
 
 import android.os.Bundle
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import com.ropero.helloandroid.viewmodel.UserViewModel
+import com.avila.helloandroid.viewmodel.UserViewModel
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Build

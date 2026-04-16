@@ -8,7 +8,7 @@
 
 <!--    <fragment-->
 <!--        android:id="@+id/userListFragment"-->
-<!--        android:name="com.ropero.helloandroid.ui.UserListFragment"-->
+<!--        android:name="com.avila.helloandroid.ui.UserListFragment"-->
 <!--        android:label="Lista de Usuarios"-->
 <!--        tools:layout="@layout/fragment_user_list">-->
 
@@ -19,7 +19,7 @@
 
         <fragment
             android:id="@+id/taskListFragment"
-            android:name="com.ropero.helloandroid.ui.task.TaskListFragment"
+            android:name="com.avila.helloandroid.ui.task.TaskListFragment"
             android:label="Lista de Tareas"
             tools:layout="@layout/fragment_task_list">
 
@@ -30,7 +30,7 @@
 
 <!--    <fragment-->
 <!--        android:id="@+id/userDetailFragment"-->
-<!--        android:name="com.ropero.helloandroid.ui.UserDetailFragment"-->
+<!--        android:name="com.avila.helloandroid.ui.UserDetailFragment"-->
 <!--        android:label="Detalle de Usuario"-->
 <!--        tools:layout="@layout/fragment_user_detail">-->
 
@@ -42,7 +42,7 @@
     <!-- DETALLE DE TAREA -->
         <fragment
             android:id="@+id/taskDetailFragment"
-            android:name="com.ropero.helloandroid.ui.task.TaskDetailFragment"
+            android:name="com.avila.helloandroid.ui.task.TaskDetailFragment"
             android:label="Detalle de Tarea"
             tools:layout="@layout/fragment_task_detail" />
 

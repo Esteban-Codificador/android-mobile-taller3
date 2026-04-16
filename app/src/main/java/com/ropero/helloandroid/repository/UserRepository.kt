@@ -1,6 +1,6 @@
-package com.ropero.helloandroid.repository
+package com.avila.helloandroid.repository
 
-import com.ropero.helloandroid.model.User
+import com.avila.helloandroid.model.User
 
 class UserRepository {
 

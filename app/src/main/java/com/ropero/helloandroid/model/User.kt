@@ -1,4 +1,4 @@
-package com.ropero.helloandroid.model
+package com.avila.helloandroid.model
 
 data class User(
     val id: Int,
